@@ -3,7 +3,7 @@ Hello! Thanks for visiting. This project is a WIP/demo and is NOT intended for d
 # Squilt
 
 A Python editor inspired by Scratch.
-Run `run.cmd` (or `.venv\Scripts\python app.py`) and open http://localhost:5000.
+Run `run.cmd` and open http://localhost:5000.
 
 ## How a project works
 
