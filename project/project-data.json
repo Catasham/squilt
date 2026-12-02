@@ -1,0 +1,22 @@
+{
+  "actors": {
+    "actor": {
+      "code": "QG9uX3N0YXJ0CmRlZiBzdGFydChzZWxmKToKICAgICMgUnVucyBvbmNlIHdoZW4gdGhlIHByb2plY3Qgc3RhcnRzCiAgICBwYXNzCgpAbG9vcApkZWYgdXBkYXRlKHNlbGYpOgogICAgIyBSdW5zIGV2ZXJ5IGZyYW1lIHdoaWxlIHRoZSBwcm9qZWN0IGlzIHJ1bm5pbmcKICAgIHBhc3M=",
+      "costume-number": 0,
+      "costumes": {},
+      "direction": 90,
+      "layer": 0,
+      "scale": 1,
+      "sounds": {},
+      "visible": true,
+      "x": 231,
+      "y": 110
+    }
+  },
+  "main-script": {
+    "code": "IyBUaGUgc3RhZ2Ugc2NyaXB0IHJ1bnMgYmVmb3JlIGFueSBhY3Rvci4KIyBWYXJpYWJsZXMgYW5kIGZ1bmN0aW9ucyBtYWRlIGhlcmUgYXJlIGdsb2JhbDogZXZlcnkgYWN0b3IgY2FuIHVzZSB0aGVtLgoKQG9uX3N0YXJ0CmRlZiBvbl9zdGFydCgpOgogICAgc2V0X2JhY2tncm91bmQoIiNmZmZmZmYiKQ=="
+  },
+  "name": "Test Project",
+  "project-type": "2d",
+  "selected-actor": "actor"
+}

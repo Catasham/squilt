@@ -1,0 +1,556 @@
+{
+    "categories": {
+        "events": {
+            "title": "Events",
+            "id": "events",
+            "color": "b99350",
+            "items": {
+                "on-start": {
+                    "title": "When project starts",
+                    "code": "@on_start\ndef start(self):\n    ",
+                    "description": "Runs once when you press Run. You can have as many @on_start functions as you like; give each its own name."
+                },
+                "loop": {
+                    "title": "Every frame",
+                    "code": "@loop\ndef update(self):\n    ",
+                    "description": "Runs about 60 times a second while the project runs."
+                },
+                "on-click": {
+                    "title": "When this actor is clicked",
+                    "code": "@on_click\ndef clicked(self):\n    ",
+                    "description": "On the stage, runs when the stage is clicked where there's no actor."
+                },
+                "on-key-down": {
+                    "title": "When <key> key pressed",
+                    "code": "@on_key_down(\"<key>\")\ndef <key>_pressed(self):\n    ",
+                    "variables": { "key": "space" },
+                    "description": "Key names: \"a\", \"space\", \"up\", \"left\", \"enter\"... List several keys, or leave out the brackets to get every key."
+                },
+                "on-any-key": {
+                    "title": "When any key pressed",
+                    "code": "@on_key_down\ndef key_down(self, key):\n    ",
+                    "description": "key is the name of the key, like \"a\", \"space\" or \"up\"."
+                },
+                "on-key-up": {
+                    "title": "When key released",
+                    "code": "@on_key_up\ndef key_up(self, key):\n    "
+                },
+                "on-mouse-down": {
+                    "title": "When mouse pressed anywhere",
+                    "code": "@on_mouse_down\ndef mouse_pressed(self, x, y):\n    "
+                },
+                "on-mouse-up": {
+                    "title": "When mouse released",
+                    "code": "@on_mouse_up\ndef mouse_released(self, x, y):\n    "
+                },
+                "on-message": {
+                    "title": "When I receive <message>",
+                    "code": "@on_message(\"<message>\")\ndef got_<message>(self, message, data):\n    ",
+                    "variables": { "message": "go" },
+                    "description": "Runs when any actor or the stage calls broadcast(\"go\")."
+                },
+                "broadcast": {
+                    "title": "Broadcast <message>",
+                    "code": "broadcast(\"<message>\")",
+                    "variables": { "message": "go" },
+                    "description": "Every actor (and the stage) gets on_message(message)."
+                }
+            }
+        },
+        "movement": {
+            "title": "Movement",
+            "id": "movement",
+            "color": "332dab",
+            "actor-only":  true,
+            "items": {
+                "move": {
+                    "title": "Move <steps> steps",
+                    "code": "self.move(<steps>)",
+                    "variables": { "steps": "10" }
+                },
+                "turn-right": {
+                    "title": "Turn right <degrees> degrees",
+                    "code": "self.direction += <degrees>",
+                    "variables": { "degrees": "15" }
+                },
+                "turn-left": {
+                    "title": "Turn left <degrees> degrees",
+                    "code": "self.direction -= <degrees>",
+                    "variables": { "degrees": "15" }
+                },
+                "go-to": {
+                    "title": "Go to x, y",
+                    "code": "self.go_to(240, 180)",
+                    "description": "(0, 0) is the top-left corner. The stage is 480 x 360."
+                },
+                "go-to-mouse": {
+                    "title": "Go to mouse",
+                    "code": "self.go_to(\"mouse\")"
+                },
+                "glide": {
+                    "title": "Glide to x, y",
+                    "code": "yield from self.glide_to(240, 180, 1)",
+                    "description": "Moves smoothly over 1 second. Only works in a handler (it uses yield)."
+                },
+                "change-x": {
+                    "title": "Change x by",
+                    "code": "self.x += 10"
+                },
+                "change-y": {
+                    "title": "Change y by",
+                    "code": "self.y += 10",
+                    "description": "Positive y moves down."
+                },
+                "set-x": {
+                    "title": "Set x to",
+                    "code": "self.x = 240"
+                },
+                "set-y": {
+                    "title": "Set y to",
+                    "code": "self.y = 180"
+                },
+                "direction": {
+                    "title": "Point in direction",
+                    "code": "self.direction = 0",
+                    "description": "0 = right, 90 = up, 180 = left, -90 = down."
+                },
+                "point-towards": {
+                    "title": "Point towards mouse",
+                    "code": "self.point_towards(\"mouse\")"
+                },
+                "bounce": {
+                    "title": "If on edge, bounce",
+                    "code": "self.bounce_on_edge()"
+                },
+                "rotation-style": {
+                    "title": "Set rotation style",
+                    "code": "self.rotation_style = \"left-right\"",
+                    "description": "\"all around\", \"left-right\" or \"don't rotate\"."
+                },
+                "x": {
+                    "title": "x position",
+                    "code": "self.x",
+                    "inline": true
+                },
+                "y": {
+                    "title": "y position",
+                    "code": "self.y",
+                    "inline": true
+                }
+            }
+        },
+        "graphics": {
+            "title": "Graphics",
+            "id": "graphics",
+            "color": "9747c9",
+            "items": {
+                "say": {
+                    "title": "Say for seconds",
+                    "code": "self.say(\"Hello!\", 2)"
+                },
+                "say-forever": {
+                    "title": "Say",
+                    "code": "self.say(\"Hello!\")"
+                },
+                "show": {
+                    "title": "Show actor",
+                    "code": "self.show()"
+                },
+                "hide": {
+                    "title": "Hide actor",
+                    "code": "self.hide()"
+                },
+                "switch-costume": {
+                    "title": "Switch costume to",
+                    "code": "self.switch_costume(0)",
+                    "description": "Use a costume number (from 0) or its name."
+                },
+                "next-costume": {
+                    "title": "Next costume",
+                    "code": "self.next_costume()"
+                },
+                "set-size": {
+                    "title": "Set size to",
+                    "code": "self.scale = 1"
+                },
+                "change-size": {
+                    "title": "Change size by",
+                    "code": "self.scale += 0.1"
+                },
+                "alpha": {
+                    "title": "Set transparency",
+                    "code": "self.alpha = 0.5",
+                    "description": "1 is solid, 0 is invisible."
+                },
+                "front": {
+                    "title": "Go to front layer",
+                    "code": "self.go_to_front()"
+                },
+                "background": {
+                    "title": "Set stage background",
+                    "code": "set_background(\"skyblue\")"
+                }
+            }
+        },
+        "audio": {
+            "title": "Sound",
+            "id": "audio",
+            "color": "c0488e",
+            "items": {
+                "playsound": {
+                    "title": "Play sound <name>",
+                    "code": "self.play_sound(\"<name>\")",
+                    "variables": { "name": "pop" },
+                    "description": "Add sounds to the actor in the Sounds tab."
+                },
+                "stop-all-sounds": {
+                    "title": "Stop all sounds",
+                    "code": "stop_all_sounds()"
+                },
+                "set-volume": {
+                    "title": "Set volume to <amount>",
+                    "code": "self.volume = <amount>",
+                    "variables": { "amount": "1" }
+                },
+                "change-volume": {
+                    "title": "Change volume by <amount>",
+                    "code": "self.volume += <amount>",
+                    "variables": { "amount": "-0.1" }
+                }
+            }
+        },
+        "control": {
+            "title": "Control",
+            "id": "control",
+            "color": "c96a6a",
+            "items": {
+                "wait": {
+                    "title": "Wait <seconds> seconds",
+                    "code": "yield wait(<seconds>)",
+                    "variables": { "seconds": "1" },
+                    "description": "Pauses this event handler. Other actors keep running."
+                },
+                "forever": {
+                    "title": "Forever",
+                    "code": "while True:\n    ",
+                    "description": "In an event handler, each pass waits for the next frame automatically, so other actors keep running."
+                },
+                "repeat-x-times": {
+                    "title": "Repeat <amount> times",
+                    "code": "for i in range(<amount>):\n    ",
+                    "variables": { "amount": "10" },
+                    "description": "In an event handler, each pass is one frame, so movement animates."
+                },
+                "if": {
+                    "title": "If",
+                    "code": "if True:\n    "
+                },
+                "elif": {
+                    "title": "Elif",
+                    "code": "elif True:\n    "
+                },
+                "else": {
+                    "title": "Else",
+                    "code": "else:\n    "
+                },
+                "while": {
+                    "title": "Repeat while",
+                    "code": "while True:\n    "
+                },
+                "for": {
+                    "title": "For each",
+                    "code": "for item in []:\n    "
+                },
+                "get-actor": {
+                    "title": "Get actor by name",
+                    "code": "get_actor(\"actor_name\")"
+                },
+                "all-actors": {
+                    "title": "List of actors",
+                    "code": "all_actors()"
+                },
+                "create-clone": {
+                    "title": "Create clone of <clone>",
+                    "code": "<clone>.create_clone()",
+                    "variables": { "clone": "self" }
+                },
+                "on-clone-start": {
+                    "title": "When I start as a clone",
+                    "code": "@on_clone_start\ndef clone_started(self):\n    "
+                },
+                "is-clone": {
+                    "title": "Is clone?",
+                    "code": "self.is_clone"
+                },
+                "list-clones": {
+                    "title": "List clones",
+                    "code": "self.clones"
+                },
+                "delete-clone": {
+                    "title": "Delete this clone",
+                    "code": "self.delete_clone()"
+                },
+                "delete-all-clones": {
+                    "title": "Delete clones from actor",
+                    "code": "delete_all_clones()"
+                },
+                "stop": {
+                    "title": "Stop the project",
+                    "code": "stop()"
+                }
+            }
+        },
+        "input": {
+            "title": "Input",
+            "id": "input",
+            "color": "67acda",
+            "items": {
+                "key-pressed": {
+                    "title": "Key <key> pressed?",
+                    "code": "key_pressed(\"<key>\")",
+                    "variables": { "key": "space" },
+                    "inline": true
+                },
+                "if-key": {
+                    "title": "If key pressed",
+                    "code": "if key_pressed(\"right\"):\n    self.x += 5"
+                },
+                "touching": {
+                    "title": "Touching actor?",
+                    "code": "self.touching(other_actor)",
+                    "inline": true,
+                    "description": "Use another actor, \"edge\" or \"mouse\"."
+                },
+                "touching-edge": {
+                    "title": "Touching edge?",
+                    "code": "self.touching(\"edge\")",
+                    "inline": true
+                },
+                "distance": {
+                    "title": "Distance to",
+                    "code": "self.distance_to(\"mouse\")",
+                    "inline": true
+                },
+                "mouse-x": {
+                    "title": "Mouse x",
+                    "code": "mouse_x()",
+                    "inline": true
+                },
+                "mouse-y": {
+                    "title": "Mouse y",
+                    "code": "mouse_y()",
+                    "inline": true
+                },
+                "mouse-down": {
+                    "title": "Mouse down?",
+                    "code": "mouse_down()",
+                    "inline": true
+                },
+                "timer": {
+                    "title": "Timer",
+                    "code": "timer()",
+                    "inline": true
+                },
+                "reset-timer": {
+                    "title": "Reset timer",
+                    "code": "reset_timer()"
+                },
+                "ask": {
+                    "title": "Ask and wait",
+                    "code": "answer = input(\"What's your name?\")"
+                }
+            }
+        },
+        "logic": {
+            "title": "Logic",
+            "id": "logic",
+            "color": "31af55",
+            "items": {
+                "random-int": {
+                    "title": "Random int",
+                    "code": "random.randint(low, high)",
+                    "inline": true
+                },
+                "random-float": {
+                    "title": "Random float",
+                    "code": "random.uniform(low, high)",
+                    "inline": true
+                },
+                "and": {
+                    "title": "and",
+                    "code": " and ",
+                    "inline": true
+                },
+                "or": {
+                    "title": "or",
+                    "code": " or ",
+                    "inline": true
+                },
+                "not": {
+                    "title": "not",
+                    "code": "not ",
+                    "inline": true
+                },
+                "equals": {
+                    "title": "Equals",
+                    "code": " == ",
+                    "inline": true
+                },
+                "greater-than": {
+                    "title": "Greater than",
+                    "code": " > ",
+                    "inline": true
+                },
+                "less-than": {
+                    "title": "Less than",
+                    "code": " < ",
+                    "inline": true
+                },
+                "greater-than-equak": {
+                    "title": "Greater than or equal",
+                    "code": " >= ",
+                    "inline": true
+                },
+                "less-than-equal": {
+                    "title": "Less than or equal",
+                    "code": " <= ",
+                    "inline": true
+                },
+                "modulo": {
+                    "title": "Modulo",
+                    "code": " % ",
+                    "inline": true
+                },
+                "round": {
+                    "title": "Round",
+                    "code": "round(value)",
+                    "inline": true
+                },
+                "format": {
+                    "title": "Format string",
+                    "code": "f\"Score: {score}\"",
+                    "inline": true
+                }
+            }
+        },
+        "variables": {
+            "title": "Variables",
+            "id": "variables",
+            "color": "d76f43",
+            "items": {
+                "create-variable": {
+                    "title": "Actor variable",
+                    "code": "self.my_variable = 0",
+                    "description": "Belongs to this actor. Other actors can read it as actor_name.my_variable."
+                },
+                "change-variable": {
+                    "title": "Change actor variable",
+                    "code": "self.my_variable += 1"
+                },
+                "global-variable": {
+                    "title": "Change global variable",
+                    "code": "global score\nscore += 1",
+                    "description": "Create global variables in the Stage script, e.g. score = 0."
+                },
+                "reference-external-variable": {
+                    "title": "Variable from another actor",
+                    "code": "other_actor.my_variable",
+                    "inline": true
+                },
+                "list": {
+                    "title": "Make a list",
+                    "code": "self.items = []"
+                },
+                "append": {
+                    "title": "Add to list",
+                    "code": "self.items.append(1)"
+                },
+                "remove": {
+                    "title": "Remove from list by name",
+                    "code": "self.items.remove('item-name')"
+                },
+                "pop": {
+                    "title": "Remove from list by index",
+                    "code": "self.items.pop(1)"
+                }
+            }
+        },
+        "functions": {
+            "title": "Functions",
+            "id": "functions",
+            "color": "46074f",
+            "items": {
+                "create-function": {
+                    "title": "Create function",
+                    "code": "def my_function(self):\n    "
+                },
+                "instant": {
+                    "title": "Run without waiting",
+                    "code": "@instant\n",
+                    "description": "Put above the def of an event handler (under its event decorator) to run its loops all at once instead of one pass per frame."
+                },
+                "call-function": {
+                    "title": "Call function",
+                    "code": "self.my_function()"
+                },
+                "call-global-function": {
+                    "title": "Call stage function",
+                    "code": "my_function()",
+                    "description": "Functions defined in the Stage script can be called from any actor."
+                },
+                "call-external-function": {
+                    "title": "Call function from actor",
+                    "code": "other_actor.my_function()"
+                }
+            }
+        },
+        "draw": {
+            "title": "Draw",
+            "id": "draw",
+            "color": "228769",
+            "items": {
+                "pen-down": {
+                    "title": "Pen down",
+                    "code": "self.pen_down()",
+                    "description": "The actor draws a line wherever it moves."
+                },
+                "pen-up": {
+                    "title": "Pen up",
+                    "code": "self.pen_up()"
+                },
+                "pen-color": {
+                    "title": "Set pen color",
+                    "code": "self.pen_color = \"red\""
+                },
+                "pen-size": {
+                    "title": "Set pen size",
+                    "code": "self.pen_size = 4"
+                },
+                "stamp": {
+                    "title": "Stamp",
+                    "code": "self.stamp(x, y)"
+                },
+                "line": {
+                    "title": "Draw line",
+                    "code": "draw_line(start_x, start_y, end_x, end_y, \"color\", thickness)"
+                },
+                "rect": {
+                    "title": "Draw rectangle",
+                    "code": "draw_rect(x, y, width, height, \"color\")"
+                },
+                "circle": {
+                    "title": "Draw circle",
+                    "code": "draw_circle(x, y, radius, \"color\")"
+                },
+                "text": {
+                    "title": "Draw text",
+                    "code": "draw_text(\"Text\", x, y, \"color\", size)"
+                },
+                "clear": {
+                    "title": "Erase all drawings",
+                    "code": "clear_drawing()"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Squilt</title>
+        <link rel="icon" href="/images/logo.png">
+        <link rel="stylesheet" href="/styles/workspace.css">
+    </head>
+    <body onload="brython()">
+        <div class="page-container container">
+            <!--Header-->
+            <div class="header-toolbar">
+                <img class="header-logo" src="/images/logo.png" alt="Squilt">
+                <input class="project-name" id="project-name" spellcheck="false" title="Project name">
+                <button class="header-button noselect" id="settings-button" title="Configure settings">Settings</button>
+                <button class="header-button noselect" id="save-button" title="Save (Ctrl+S)">Save</button>
+                <button class="header-button noselect" id="load-button" title="Reload the project from the server">Load</button>
+                <span class="save-status" id="save-status"></span>
+            </div>
+
+            <!--Settings-->
+            <div class="settings-container">
+
+            </div>
+
+
+            <!--Workspace-->
+            <div class="workspace-container">
+
+                <!--Toolbox-->
+                <div class="toolbox-container container">
+                    <div class="toolbox-headers-container">
+                        <div class="toolbox-header toolbox-header-selected noselect" data-panel="toolbox-code-container">
+                            <i class="fa-solid fa-code"></i> Code
+                        </div>
+                        <div class="toolbox-header noselect" data-panel="toolbox-costumes-container">
+                            <i class="fa-solid fa-shirt"></i> Costumes
+                        </div>
+                        <div class="toolbox-header noselect" data-panel="toolbox-sounds-container">
+                            <i class="fa-solid fa-volume-high"></i> Sounds
+                        </div>
+                    </div>
+
+                    <div class="toolbox-panel active" id="toolbox-code-container">
+                        <!--Contents are added by scripts/workspace/toolbox.js-->
+                    </div>
+                    <div class="toolbox-panel" id="toolbox-costumes-container"></div>
+                    <div class="toolbox-panel" id="toolbox-sounds-container"></div>
+                </div>
+
+                <!--Code Editor-->
+                <div class="editor-container container">
+                    <div id="editor"></div>
+                </div>
+
+                <!--Management panel-->
+                <div class="management-panel container">
+                    <div class="output-container container">
+                        <!--Control buttons-->
+                        <div class="project-controls-container">
+                            <div class="project-control-button run" id="run-button" title="Run (Ctrl+Enter)">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                            <div class="project-control-button stop" id="stop-button" title="Stop">
+                                <i class="fa-solid fa-stop"></i>
+                            </div>
+                            <div class="project-notification-container" id="stop-button" title="Stop">
+                                <p hidden class="project-notification-text" id="project-notification-running">Runnning</p>
+                                <p hidden class="project-notification-text" id="project-notification-stopped">Stopped</p>
+                                <p hidden class="project-notification-text" id="project-notification-unsaved">Run project to apply changes</p>
+                            </div>
+                            <div class="control-spacer"></div>
+
+                            <div class="project-control-button" id="shrink-screen" title="Small stage">
+                                <i class="fa-solid fa-down-left-and-up-right-to-center"></i>
+                            </div>
+                            <div class="project-control-button" id="expand-screen" title="Full screen">
+                                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                        <!--Canvas-->
+                        <div class="canvas-output-container">
+                            <canvas id="canvas-output" width="480" height="360"></canvas>
+                            <button class="exit-fullscreen" id="exit-fullscreen" title="Exit full screen (Esc)">
+                                <i class="fa-solid fa-down-left-and-up-right-to-center"></i>
+                            </button>
+                        </div>
+                        <!--Console-->
+                        <div class="console-output-container" id="console-output">
+                            <div class="console-line console-hint">print() output and errors show up here</div>
+                        </div>
+                    </div>
+
+                    <!--Selected actor-->
+                    <div class="actor-info" id="actor-info"></div>
+
+                    <!--Actors-->
+                    <div class="actor-collection-container container" id="actor-collection-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!--Ace (code editor)-->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.39.1/ace.js"></script>
+        <script>
+            window.editor = ace.edit("editor");
+            editor.setTheme("ace/theme/tomorrow");
+            // cool themes: tomorrow_night pastel_on_dark one_dark nord_dark chaos
+            editor.setOptions({ fontSize: "14px", showPrintMargin: false });
+        </script>
+
+        <!--Font Awesome-->
+        <script src="https://kit.fontawesome.com/e75762dd40.js" crossorigin="anonymous"></script>
+
+        <!--Stage renderer (used by the Python engine)-->
+        <script src="/scripts/renderer.js"></script>
+
+        <!--Brython (Python in the browser) and the Squilt engine-->
+        <script src="https://cdn.jsdelivr.net/npm/brython@3.13.2/brython.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/brython@3.13.2/brython_stdlib.js"></script>
+        <script type="text/python" src="/lib/squilt.py"></script>
+
+        <!--Editor-->
+        <script src="/scripts/main.js" type="module"></script>
+
+
+    </body>
+</html>

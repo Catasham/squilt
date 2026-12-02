@@ -1,0 +1,24 @@
+{
+  "name": "My Project",
+  "project-type": "2d",
+  "selected-actor": "lollipop",
+  "main-script": {
+    "code": "IyBUaGUgc3RhZ2Ugc2NyaXB0IHJ1bnMgYmVmb3JlIGFueSBhY3Rvci4KIyBWYXJpYWJsZXMgYW5kIGZ1bmN0aW9ucyBtYWRlIGhlcmUgYXJlIGdsb2JhbDogZXZlcnkgYWN0b3IgY2FuIHVzZSB0aGVtLgpzY29yZSA9IDAKCkBvbl9zdGFydApkZWYgc2V0dXAoKToKICAgIHNldF9iYWNrZ3JvdW5kKCIjZjRmMWZhIikK"
+  },
+  "actors": {
+    "lollipop": {
+      "x": 240,
+      "y": 180,
+      "direction": 90,
+      "scale": 0.5,
+      "visible": true,
+      "costume-number": 0,
+      "layer": 0,
+      "code": "IyBUaGlzIGNsYXNzIGlzICJsb2xsaXBvcCIuIE90aGVyIGFjdG9ycyBjYW4gdXNlIGl0IGJ5IG5hbWUsIGUuZy4gbG9sbGlwb3AueApzcGVlZCA9IDQKCkBvbl9zdGFydApkZWYgc3RhcnQoc2VsZik6CiAgICBzZWxmLnNheSgiVXNlIHRoZSBhcnJvdyBrZXlzISIsIDIpCgpAbG9vcApkZWYgbW92ZV93aXRoX2tleXMoc2VsZik6CiAgICBpZiBrZXlfcHJlc3NlZCgicmlnaHQiKToKICAgICAgICBzZWxmLnggKz0gc2VsZi5zcGVlZAogICAgaWYga2V5X3ByZXNzZWQoImxlZnQiKToKICAgICAgICBzZWxmLnggLT0gc2VsZi5zcGVlZAogICAgaWYga2V5X3ByZXNzZWQoInVwIik6CiAgICAgICAgc2VsZi55IC09IHNlbGYuc3BlZWQKICAgIGlmIGtleV9wcmVzc2VkKCJkb3duIik6CiAgICAgICAgc2VsZi55ICs9IHNlbGYuc3BlZWQKICAgIHNlbGYua2VlcF9vbl9zdGFnZSgpCgpAb25fY2xpY2sKZGVmIGNsaWNrZWQoc2VsZik6CiAgICBzZWxmLnNheSgiWW91IGNsaWNrZWQgbWUhIiwgMSkKCkBvbl9rZXlfZG93bigic3BhY2UiKQpkZWYgc3BpbihzZWxmKToKICAgIGZvciBpIGluIHJhbmdlKDI0KToKICAgICAgICBzZWxmLnR1cm5fcmlnaHQoMTUpCg==",
+      "costumes": {
+        "lollipop": "lollipop.png"
+      },
+      "sounds": {}
+    }
+  }
+}

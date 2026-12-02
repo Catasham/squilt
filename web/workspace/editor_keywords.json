@@ -1,0 +1,82 @@
+{
+    "customKeywords": [
+        { 
+            "caption": "self.x",
+            "value": "self.x",
+            "meta": "Variable",
+            "score": 1000
+        },
+        { 
+            "caption": "self.y",
+            "value": "self.y",
+            "meta": "Variable",
+            "score": 999
+        },
+        { 
+            "caption": "self.direction",
+            "value": "self.direction",
+            "meta": "Variable",
+            "score": 998
+        },
+        { 
+            "caption": "self.show",
+            "value": "self.show()",
+            "meta": "Function",
+            "score": 997
+        },
+        { 
+            "caption": "self.hide",
+            "value": "self.hide()",
+            "meta": "Function",
+            "score": 996
+        },
+        { 
+            "caption": "self.touching",
+            "value": "self.touching()",
+            "meta": "Function",
+            "score": 995
+        },
+        { 
+            "caption": "self.distance_to",
+            "value": "self.distance_to()",
+            "meta": "Function",
+            "score": 994
+        },
+        { 
+            "caption": "self.play_sound",
+            "value": "self.play_sound()",
+            "meta": "Function",
+            "score": 993
+        },
+        { 
+            "caption": "self.sound_names",
+            "value": "self.sound_names()",
+            "meta": "Function",
+            "score": 992
+        },
+        { 
+            "caption": "self.pen_down",
+            "value": "self.pen_down()",
+            "meta": "Function",
+            "score": 991
+        },
+        { 
+            "caption": "self.pen_up",
+            "value": "self.pen_up()",
+            "meta": "Function",
+            "score": 990
+        },
+        { 
+            "caption": "self.stamp",
+            "value": "self.stamp()",
+            "meta": "Function",
+            "score": 989
+        },
+        { 
+            "caption": "self.step",
+            "value": "self.step()",
+            "meta": "Function",
+            "score": 950
+        }
+    ] 
+}
