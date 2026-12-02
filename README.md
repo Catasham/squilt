@@ -1,4 +1,4 @@
-Hello! Thanks for visiting. This project is a WIP/demo and is NOT intended for deployment!
+This project is a demo
 
 # Squilt
 
