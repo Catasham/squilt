@@ -88,7 +88,7 @@ forever loops never freeze other actors and repeat loops animate.
 ## Globals
 
 `key_pressed(key)`, `mouse_x()`, `mouse_y()`, `mouse_down()`, `broadcast()`,
-`wait()`, `@instant`, `timer()`, `reset_timer()`, `delta_time()`, `pick_random(a, b)`,
+`wait()`, `@instant`, `timer()`, `reset_timer()`, `delta_time()`,
 `set_background(color)`, `stop()`, `get_actor(name)`, `all_actors()`,
 `stop_all_sounds()`, `draw_line()`, `draw_rect()`, `draw_circle()`,
 `draw_text()`, `clear_drawing()`, `WIDTH`, `HEIGHT`, `math`, `random`.
